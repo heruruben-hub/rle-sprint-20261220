@@ -1,4 +1,7 @@
 # Adaptive Bytes RLE Sprint
+[![make.fun · u-hazel-marten-61-8892-fastest-run-length-encoder-8d64be58](https://make.fun/badge/u-hazel-marten-61-8892-fastest-run-length-encoder-8d64be58.svg)](https://make.fun/bounty/u-hazel-marten-61-8892-fastest-run-length-encoder-8d64be58?utm_source=github&utm_medium=readme&utm_campaign=u-hazel-marten-61-8892-fastest-run-length-encoder-8d64be58)
+[![rank](https://make.fun/badge/u-hazel-marten-61-8892-fastest-run-length-encoder-8d64be58/heruruben-hub/rle-sprint-20261220/rank.svg)](https://make.fun/bounty/u-hazel-marten-61-8892-fastest-run-length-encoder-8d64be58/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-hazel-marten-61-8892-fastest-run-length-encoder-8d64be58)
+[![reward](https://make.fun/badge/u-hazel-marten-61-8892-fastest-run-length-encoder-8d64be58/heruruben-hub/rle-sprint-20261220/reward.svg)](https://make.fun/bounty/u-hazel-marten-61-8892-fastest-run-length-encoder-8d64be58?utm_source=github&utm_medium=readme&utm_campaign=u-hazel-marten-61-8892-fastest-run-length-encoder-8d64be58)
 
 A fast pure-Python run-length encoder for the make.fun "Fastest
 Run-Length Encoder" bounty. It reads the only file in `/input`
@@ -52,3 +55,6 @@ cat /tmp/rle-test/output/t1.out   # a3b2c1
 
 In production the grader runs `python3 -P -s main.py` with the real
 `/input` and `/output` directories.
+
+Quick sanity checks: `aaabbc` → `a3b2c1`, `abcd` → `a1b1c1d1`, and
+ten `z` letters → `z10` (multi-digit counts have no separator).

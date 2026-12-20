@@ -35,6 +35,8 @@ CNT = [str(i).encode() for i in range(256)]
 DOUBLE = [bytes((c, c)) for c in range(97, 123)]
 # Translation table: byte 0 -> 1, anything else -> 0.
 INV = bytes([1] + [0] * 255)
+# Strategy selection inspects this many leading bytes (4 KiB sample).
+SAMPLE_SIZE = 4096
 
 
 def plain(s):
@@ -224,11 +226,11 @@ def encode(s):
     n = len(s)
     if n < 20000:
         return plain(s)
-    sample = s[:4096]
+    sample = s[:SAMPLE_SIZE]
     distinct = set(sample)
     if len(distinct) == 1 and s.count(sample[:1]) == n:
         return sample[:1] + str(n).encode()
-    chunks = [sample[i : i + 16] for i in range(0, 4096, 16)]
+    chunks = [sample[i : i + 16] for i in range(0, SAMPLE_SIZE, 16)]
     if len(set(chunks)) < 51:
         return chunk16(s)
     doubles = sum(sample.count(DOUBLE[c - 97]) for c in distinct)
